@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const { seed, assign, move, distance2 } = require('./kmeans.js');
+const points = [{x:0,y:0},{x:2,y:0},{x:10,y:10},{x:12,y:10}];
+assert.equal(distance2(points[0], points[1]), 4);
+assert.deepEqual(seed(points, 2, () => 0), [points[0], points[1]]);
+let centers = [{x:0,y:0},{x:10,y:10}];
+let result = assign(points, centers);
+assert.deepEqual(result.assignments, [0,0,1,1]);
+assert.equal(result.inertia, 8);
+centers = move(points, centers, result.assignments);
+assert.deepEqual(centers, [{x:1,y:0},{x:11,y:10}]);
+result = assign(points, centers);
+assert.equal(result.inertia, 4);
+assert.deepEqual(move(points, [...centers, {x:50,y:50}], result.assignments)[2], {x:50,y:50});
+assert.deepEqual(move(points, centers, result.assignments), centers);
+console.log('K-means algorithm tests passed');
