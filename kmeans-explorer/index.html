@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how K-means finds structure in a dataset, one iteration at a time.">
+  <title>K-means Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="kmeans.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="../"><span class="brand-mark">✳</span> THE LEARNING LAB</a><span class="top-note">AN INTERACTIVE EXPERIMENT <span> / 01</span></span></header>
+  <main>
+    <section class="intro"><div><div class="eyebrow"><span></span> MACHINE LEARNING, MADE VISIBLE</div><h1>Find the <em>pattern.</em></h1><p>Watch K-means turn a cloud of points into clusters. Adjust the parameters, press play, and see the algorithm think.</p></div><div class="intro-aside"><span>THE IDEA</span><p>Similar things<br>belong together<span class="period">.</span></p></div></section>
+    <section class="workspace" aria-label="K-means interactive workspace">
+      <div class="visual-panel"><div class="panel-heading"><div><span class="section-label">01 / THE DATA SPACE</span><h2>Cluster canvas <span class="live-dot"></span></h2></div><div class="plot-key"><span><i class="key-point"></i> Data point</span><span><i class="key-centroid">✳</i> Centroid</span></div></div>
+        <div class="chart-wrap"><canvas id="chart" aria-label="Scatter plot showing data points and cluster centroids" role="img"></canvas><div class="chart-caption"><span>FEATURE 01 →</span><span>← FEATURE 02</span></div></div>
+        <div class="canvas-footer"><div><span class="status-dot" id="status-dot"></span><strong id="status">Ready to explore</strong><span id="status-detail">Initialize centroids to begin</span></div><span class="point-count">150 POINTS / SYNTHETIC DATA</span></div>
+      </div>
+      <aside class="control-panel"><div class="panel-heading"><div><span class="section-label">02 / CONTROLS</span><h2>Make it yours<span class="period">.</span></h2></div><span class="control-icon">↗</span></div>
+        <div class="control-block"><div class="control-title"><label for="clusters">Number of clusters</label><output id="cluster-value" for="clusters">3</output></div><p>How many groups should we find?</p><input id="clusters" type="range" min="2" max="6" value="3"><div class="range-labels"><span>2 CLUSTERS</span><span>6 CLUSTERS</span></div></div>
+        <div class="control-block speed-block"><div class="control-title"><label for="speed">Animation speed</label><span id="speed-value">Normal</span></div><input id="speed" type="range" min="1" max="3" value="2"><div class="range-labels"><span>SLOW</span><span>FAST</span></div></div>
+        <div class="actions"><button class="primary" id="play"><span id="play-icon">▶</span> <span id="play-label">Run clustering</span><span class="button-arrow">↗</span></button><button class="secondary" id="step">Step once <span>→</span></button><div class="small-actions"><button id="restart">↻ &nbsp; Restart</button><button id="regenerate">✳ &nbsp; New data</button></div></div>
+        <div class="metrics"><div><span>ITERATION</span><strong id="iteration">00</strong></div><div><span>INERTIA <span class="info" title="Sum of squared distances from points to their assigned centroid">ⓘ</span></span><strong id="inertia">—</strong></div></div>
+      </aside>
+    </section>
+    <section class="explainer"><div><span class="section-label">THE METHOD / K-MEANS</span><h2>A little order<br>from <em>all that noise.</em></h2></div><div class="steps"><article><span>01</span><h3>Choose centers</h3><p>Start with K initial centroids placed among the data points.</p></article><article><span>02</span><h3>Find neighbors</h3><p>Assign each point to its nearest centroid, creating K groups.</p></article><article><span>03</span><h3>Move & repeat</h3><p>Move each centroid to its group's mean. Repeat until they settle.</p></article></div></section>
+  </main><footer><a href="../">← BACK TO ALL EXPERIMENTS</a><span>AN EXPLORATION IN UNSUPERVISED LEARNING</span></footer>
+</body></html>
